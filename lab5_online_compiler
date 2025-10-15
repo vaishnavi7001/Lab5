@@ -1,0 +1,149 @@
+using System;
+
+// Q3 Custom Exception
+class NegativeSalaryException : Exception
+{
+    public NegativeSalaryException(string message) : base(message) { }
+}
+
+// Q4 Custom Exception
+class InsufficientBalanceException : Exception
+{
+    public InsufficientBalanceException(string message) : base(message) { }
+}
+
+// Q5 Custom Exception
+class InvalidMarksException : Exception
+{
+    public InvalidMarksException(string message) : base(message) { }
+}
+
+class ExceptionExamples
+{
+    // Q1: Division by Zero
+    public static void DivisionExample()
+    {
+        Console.WriteLine("\nQ1: Division by Zero Example");
+        try
+        {
+            Console.Write("Enter numerator: ");
+            int num1 = int.Parse(Console.ReadLine());
+            Console.Write("Enter denominator: ");
+            int num2 = int.Parse(Console.ReadLine());
+
+            int result = num1 / num2;
+            Console.WriteLine("Result: " + result);
+        }
+        catch (DivideByZeroException)
+        {
+            Console.WriteLine("Division by zero is not allowed.");
+        }
+        finally
+        {
+            Console.WriteLine("Execution completed.");
+        }
+    }
+
+    // Q2: Multiple Catch Blocks
+    public static void MultipleCatchExample()
+    {
+        Console.WriteLine("\nQ2: Multiple Catch Blocks Example");
+        try
+        {
+            Console.Write("Enter a number: ");
+            int num = Convert.ToInt32(Console.ReadLine());
+            int[] arr = new int[2];
+            arr[num] = 10; // May cause overflow or index error
+            Console.WriteLine("Success!");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Invalid format. Please enter a number.");
+        }
+        catch (OverflowException)
+        {
+            Console.WriteLine("Number too large!");
+        }
+        catch (IndexOutOfRangeException)
+        {
+            Console.WriteLine("Index out of range in array.");
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Some other error occurred: " + e.Message);
+        }
+    }
+
+    // Q3: NegativeSalaryException
+    public static void SalaryValidation()
+    {
+        Console.WriteLine("\nQ3: Custom Exception — NegativeSalaryException");
+        try
+        {
+            Console.Write("Enter salary: ");
+            double salary = double.Parse(Console.ReadLine());
+            if (salary < 0)
+                throw new NegativeSalaryException("Salary cannot be negative!");
+
+            Console.WriteLine("Salary accepted: " + salary);
+        }
+        catch (NegativeSalaryException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    // Q4: Banking Scenario
+    public static void BankingScenario()
+    {
+        Console.WriteLine("\nQ4: Banking Scenario — InsufficientBalanceException");
+        double balance = 1000;
+        try
+        {
+            Console.Write("Enter withdrawal amount: ");
+            double withdrawal = double.Parse(Console.ReadLine());
+
+            if (withdrawal > balance)
+                throw new InsufficientBalanceException("Insufficient balance!");
+
+            balance -= withdrawal;
+            Console.WriteLine("Withdrawal successful. Remaining balance: " + balance);
+        }
+        catch (InsufficientBalanceException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    // Q5: Student Marks Validation
+    public static void StudentMarksValidation()
+    {
+        Console.WriteLine("\nQ5: Student Marks Validation");
+        try
+        {
+            Console.Write("Enter marks (0–100): ");
+            int marks = int.Parse(Console.ReadLine());
+
+            if (marks < 0 || marks > 100)
+                throw new InvalidMarksException("Marks must be between 0 and 100.");
+
+            Console.WriteLine("Marks accepted: " + marks);
+        }
+        catch (InvalidMarksException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    // Main Method
+    static void Main()
+    {
+        DivisionExample();
+        MultipleCatchExample();
+        SalaryValidation();
+        BankingScenario();
+        StudentMarksValidation();
+
+        Console.WriteLine("\nAll exception examples executed successfully!");
+    }
+}
